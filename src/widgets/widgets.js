@@ -22,8 +22,10 @@ import cloudflared from "./cloudflared/widget";
 import coinmarketcap from "./coinmarketcap/widget";
 import crowdsec from "./crowdsec/widget";
 import customapi from "./customapi/widget";
+import daikinonecta from "./daikinonecta/widget";
 import deluge from "./deluge/widget";
 import develancacheui from "./develancacheui/widget";
+import deyecloud from "./deyecloud/widget";
 import diskstation from "./diskstation/widget";
 import dispatcharr from "./dispatcharr/widget";
 import dockhand from "./dockhand/widget";
@@ -146,6 +148,7 @@ import transmission from "./transmission/widget";
 import trilium from "./trilium/widget";
 import truenas from "./truenas/widget";
 import tubearchivist from "./tubearchivist/widget";
+import tuya from "./tuya/widget";
 import unifi from "./unifi/widget";
 import unifi_drive from "./unifi_drive/widget";
 import unmanic from "./unmanic/widget";
@@ -186,8 +189,10 @@ const widgets = {
   coinmarketcap,
   crowdsec,
   customapi,
+  daikinonecta,
   deluge,
   develancacheui,
+  deyecloud,
   diskstation,
   duplicati,
   dispatcharr,
@@ -315,6 +320,7 @@ const widgets = {
   trilium,
   tubearchivist,
   truenas,
+  tuya,
   unifi,
   unifi_console: unifi,
   unifi_drive,

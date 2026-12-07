@@ -56,8 +56,10 @@ nav:
           - widgets/services/coin-market-cap.md
           - widgets/services/crowdsec.md
           - widgets/services/customapi.md
+          - widgets/services/daikinonecta.md
           - widgets/services/deluge.md
           - widgets/services/develancacheui.md
+          - widgets/services/deyecloud.md
           - widgets/services/diskstation.md
           - widgets/services/dispatcharr.md
           - widgets/services/dockhand.md
@@ -181,6 +183,7 @@ nav:
           - widgets/services/trilium.md
           - widgets/services/truenas.md
           - widgets/services/tubearchivist.md
+          - widgets/services/tuya.md
           - widgets/services/unifi-controller.md
           - widgets/services/unifi-drive.md
           - widgets/services/unmanic.md

@@ -284,6 +284,41 @@
         "volumeUsage": "Volume Usage",
         "invalid": "Invalid"
     },
+    "daikinonecta": {
+        "status": "Status",
+        "indoor": "Indoor",
+        "target": "Target",
+        "outdoor": "Outdoor",
+        "leaving_water": "Water",
+        "tank": "Hot Water",
+        "on": "On",
+        "off": "Off",
+        "offline": "Offline",
+        "error": "Error",
+        "modes": {
+            "heating": "Heating",
+            "cooling": "Cooling",
+            "auto": "Auto",
+            "dry": "Dry",
+            "fanOnly": "Fan"
+        }
+    },
+    "deyecloud": {
+        "solar": "Solar",
+        "load": "Load",
+        "battery": "Battery",
+        "grid": "Grid",
+        "battery_power": "Battery Power",
+        "export": "Export",
+        "kilowatt": "kW"
+    },
+    "tuya": {
+        "status": "Status",
+        "online": "Online",
+        "offline": "Offline",
+        "on": "On",
+        "off": "Off"
+    },
     "deluge": {
         "download": "Download",
         "upload": "Upload",
