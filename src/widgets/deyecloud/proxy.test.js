@@ -25,7 +25,7 @@ vi.mock("memory-cache", () => ({ default: cache, ...cache }));
 const json = (status, body, headers = {}) => [status, "application/json", Buffer.from(JSON.stringify(body)), headers];
 const req = { query: { group: "g", service: "s", index: "0" } };
 
-import deyecloudProxyHandler from "./proxy";
+import deyecloudProxyHandler, { normalizeToday } from "./proxy";
 
 describe("widgets/deyecloud/proxy", () => {
   beforeEach(() => {
@@ -86,5 +86,60 @@ describe("widgets/deyecloud/proxy", () => {
     const res = createMockRes();
     await deyecloudProxyHandler(req, res);
     expect(res.statusCode).toBe(400);
+  });
+
+  it("returns today's energy totals from the daily history", async () => {
+    getServiceWidget.mockResolvedValue({ ...widget, stationId: 7 });
+    cache.put("deyecloudProxyHandler.g.s.0.token", "tok");
+    httpProxy.mockResolvedValueOnce(
+      json(200, {
+        success: true,
+        stationDataItems: [{ generationValue: 12.3, consumptionValue: 9.1, purchaseValue: 2.5, gridValue: "4" }],
+      }),
+    );
+
+    const res = createMockRes();
+    await deyecloudProxyHandler({ query: { ...req.query, endpoint: "station/history" } }, res);
+
+    const [url, opts] = httpProxy.mock.calls[0];
+    expect(url).toBe("https://eu1-developer.deyecloud.com/v1.0/station/history");
+    const body = JSON.parse(opts.body);
+    expect(body).toMatchObject({ stationId: 7, granularity: 2 });
+    expect(body.startAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(res.body).toEqual({
+      generationValue: 12.3,
+      consumptionValue: 9.1,
+      purchaseValue: 2.5,
+      gridValue: 4,
+      chargeValue: null,
+      dischargeValue: null,
+    });
+  });
+
+  it("retries the daily history with a same-day range when the first answer is empty", async () => {
+    getServiceWidget.mockResolvedValue({ ...widget, stationId: 7 });
+    cache.put("deyecloudProxyHandler.g.s.0.token", "tok");
+    httpProxy
+      .mockResolvedValueOnce(json(200, { success: true, stationDataItems: [] }))
+      .mockResolvedValueOnce(json(200, { success: true, stationDataItems: [{ generationValue: 1 }] }));
+
+    const res = createMockRes();
+    await deyecloudProxyHandler({ query: { ...req.query, endpoint: "station/history" } }, res);
+    const second = JSON.parse(httpProxy.mock.calls[1][1].body);
+    expect(second.startAt).toBe(second.endAt);
+    expect(res.body.generationValue).toBe(1);
+  });
+
+  it("picks the record for today when several days come back", () => {
+    const result = normalizeToday(
+      {
+        stationDataItems: [
+          { year: 2026, month: 12, day: 6, generationValue: 1 },
+          { year: 2026, month: 12, day: 7, generationValue: 2 },
+        ],
+      },
+      "2026-12-07",
+    );
+    expect(result.generationValue).toBe(2);
   });
 });

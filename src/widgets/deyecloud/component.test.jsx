@@ -41,4 +41,22 @@ describe("widgets/deyecloud/component", () => {
     expectBlockValue(container, "deyecloud.battery", "80");
     expectBlockValue(container, "deyecloud.grid", "-");
   });
+
+  it("loads and shows today's totals when they are in fields", () => {
+    useWidgetAPI.mockImplementation((widget, endpoint) =>
+      endpoint === "today"
+        ? { data: { generationValue: 12.34, purchaseValue: 2 }, error: undefined }
+        : { data: { generationPower: 1000 }, error: undefined },
+    );
+    const { container } = render({ type: "deyecloud", fields: ["solar", "solar_today", "import_today"] });
+    expect(container.querySelectorAll(".service-block")).toHaveLength(3);
+    expectBlockValue(container, "deyecloud.solar_today", "12.34 deyecloud.kilowatt_hour");
+    expectBlockValue(container, "deyecloud.import_today", "2 deyecloud.kilowatt_hour");
+  });
+
+  it("does not request today's totals by default", () => {
+    useWidgetAPI.mockReturnValue({ data: { generationPower: 1000 }, error: undefined });
+    render();
+    expect(useWidgetAPI.mock.calls.some(([, endpoint]) => endpoint === "today")).toBe(false);
+  });
 });

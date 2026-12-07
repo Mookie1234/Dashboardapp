@@ -7,6 +7,9 @@ const widget = {
     latest: {
       endpoint: "station/latest",
     },
+    today: {
+      endpoint: "station/history",
+    },
   },
 };
 

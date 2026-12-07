@@ -310,7 +310,14 @@
         "grid": "Grid",
         "battery_power": "Battery Power",
         "export": "Export",
-        "kilowatt": "kW"
+        "solar_today": "Solar Today",
+        "load_today": "Load Today",
+        "import_today": "Imported Today",
+        "export_today": "Exported Today",
+        "charge_today": "Charged Today",
+        "discharge_today": "Discharged Today",
+        "kilowatt": "kW",
+        "kilowatt_hour": "kWh"
     },
     "tuya": {
         "status": "Status",
